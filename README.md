@@ -43,4 +43,9 @@ I build LLM agents that operate real machines (tool use, MCP, human-in-the-loop 
 
 **Recently updated**
 <!-- recent:start -->
+- [multiplex](https://github.com/molotovgit/multiplex) · Dec 10, 2026
+- [windows-cluster-host](https://github.com/molotovgit/windows-cluster-host) · Dec 10, 2026
+- [windows-cluster-controller](https://github.com/molotovgit/windows-cluster-controller) · Dec 10, 2026
+- [allowgram](https://github.com/molotovgit/allowgram) · Nov 23, 2026
+- [CnC-Generals-ZeroHour-Android](https://github.com/molotovgit/CnC-Generals-ZeroHour-Android) · Jul 30, 2026
 <!-- recent:end -->

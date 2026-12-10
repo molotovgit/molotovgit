@@ -37,7 +37,9 @@ for r in repos[:5]:
     when = datetime.fromisoformat(r["pushed_at"].replace("Z", "+00:00")).strftime("%b %-d, %Y")
     lines.append(f"- [{r['name']}]({r['html_url']}) · {when}")
 recent = "\n".join(lines)
-text = re.sub(r"(<!-- recent:start -->\n).*?(\n<!-- recent:end -->)", lambda m: m.group(1) + recent + m.group(2), text, flags=re.S)
+text, n = re.subn(r"<!-- recent:start -->.*?<!-- recent:end -->", lambda m: f"<!-- recent:start -->\n{recent}\n<!-- recent:end -->", text, flags=re.S)
+if n != 1:
+    sys.exit("recent markers not found in README")
 
 open(PATH, "w").write(text)
 print(recent)
