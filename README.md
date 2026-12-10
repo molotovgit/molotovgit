@@ -1,27 +1,65 @@
-### Agentic & systems engineer
+<p align="center">
+  <img src="assets/forest-header.svg" alt="A moonlit pine forest with fireflies: molotovgit, agentic and systems engineer" width="100%">
+</p>
 
-I build LLM agents that do real work on real machines, and the systems underneath them: tool-using agents over Telegram, multi-phase agent development pipelines with review loops, human-in-the-loop approval on the phone, and native code down to the Vulkan layer.
+<p align="center">
+  <a href="https://github.com/molotovgit">
+    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&duration=3200&pause=900&color=95D5B2&center=true&vCenter=true&width=720&lines=Building+LLM+agents+that+run+real+machines;MCP+tools+%C2%B7+human-in-the-loop+automation;Agent+pipelines+with+review+loops+and+retries;Rust+%C2%B7+C%2B%2B+%C2%B7+Python+%C2%B7+TypeScript;Open+to+remote+agentic+engineering+roles" alt="Building LLM agents that run real machines">
+  </a>
+</p>
 
-**Open to remote roles** in agentic / AI-platform engineering.
+<p align="center">
+  <img src="https://img.shields.io/badge/focus-agentic%20AI-2d6a4f?style=for-the-badge&labelColor=06140d" alt="focus: agentic AI">
+  <img src="https://img.shields.io/badge/also-systems%20%26%20native-40916c?style=for-the-badge&labelColor=06140d" alt="also: systems and native">
+  <img src="https://img.shields.io/badge/status-open%20to%20remote-fde68a?style=for-the-badge&labelColor=06140d" alt="status: open to remote">
+  <img src="https://komarev.com/ghpvc/?username=molotovgit&label=wanderers&color=2d6a4f&style=for-the-badge" alt="profile views">
+</p>
 
-#### Agents & LLM automation
+<img src="assets/forest-divider.svg" width="100%" alt="">
 
-- **[minipekka-hermes-setup](https://github.com/molotovgit/minipekka-hermes-setup)**: reproducible, secrets-free setup for an always-on agent. One "brain" reachable over Telegram runs commands across a Mac and a Windows PC over SSH, keeps persistent memory and skills, and delegates code-writing to Claude.
-- **[allowgram: agent pipeline](https://github.com/molotovgit/allowgram/tree/main/.agents/skills)**: the multi-phase agent workflow used to build allowgram itself: inbox → perform-task → build and test loop → review → publish. Includes retry rules, build-lock recovery and computer-use UI testing, with adapters for Claude and Grok.
-- **[multiplex: companion (in progress)](https://github.com/molotovgit/multiplex/tree/feat/omarchy-companion)**: relays coding agents' permission requests to the phone for approval, syncs Claude, Codex and Gemini memory across machines through git, and has an end-to-end test against a real Claude Code session.
-- **[windows-cluster-controller](https://github.com/molotovgit/windows-cluster-controller)**: every change reviewed by an LLM reviewer subagent that returns a structured JSON verdict before merge.
+## 🌲 Agents & LLM automation
 
-#### Systems
+<p align="center">
+  <a href="https://github.com/molotovgit/minipekka-hermes-setup"><img src="assets/card-minipekka.svg" width="49%" alt="minipekka-hermes-setup: always-on agent controlled over Telegram"></a>
+  <a href="https://github.com/molotovgit/allowgram/tree/main/.agents/skills"><img src="assets/card-allowgram-agents.svg" width="49%" alt="allowgram agent pipeline: multi-phase development agents"></a>
+  <a href="https://github.com/molotovgit/multiplex/tree/feat/omarchy-companion"><img src="assets/card-companion.svg" width="49%" alt="multiplex companion: human-in-the-loop approval for coding agents"></a>
+  <a href="https://github.com/molotovgit/windows-cluster-controller"><img src="assets/card-cluster.svg" width="49%" alt="windows-cluster: infrastructure as code with LLM review"></a>
+</p>
 
-- **[CnC-Generals-ZeroHour-Android](https://github.com/molotovgit/CnC-Generals-ZeroHour-Android)**: native arm64 port of a 2003 D3D8 RTS. SDL3 + DXVK (D3D8 → Vulkan) on Mali GPUs, touch controls, on-device rendering and audio fixes.
-- **[multiplex](https://github.com/molotovgit/multiplex)**: SSH, SFTP and port-forwarding client for phone and desktop. Rust core, Flutter UI, encrypted vault, signature-verified self-updates.
-- **[allowgram](https://github.com/molotovgit/allowgram)**: Telegram Desktop fork that enforces conversation allow-lists and fails closed on unknown request types (C++/Qt, signed Windows releases).
-- **[windows-cluster-controller](https://github.com/molotovgit/windows-cluster-controller)** / **[host](https://github.com/molotovgit/windows-cluster-host)**: one-command provisioning of a 30-node Hyper-V + MeshCentral Windows cluster, in idempotent PowerShell stages with Pester tests.
+## 🪵 Systems
 
-**Stack:** Python · TypeScript / Node · Rust · C++ · Dart / Flutter · PowerShell · Docker · Linux · Claude Code · MCP
+<p align="center">
+  <a href="https://github.com/molotovgit/CnC-Generals-ZeroHour-Android"><img src="assets/card-cnc.svg" width="49%" alt="CnC-Generals-ZeroHour-Android: native arm64 port"></a>
+  <a href="https://github.com/molotovgit/multiplex"><img src="assets/card-multiplex.svg" width="49%" alt="multiplex: SSH, SFTP and port-forwarding client"></a>
+</p>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/molotovgit/molotovgit/output/snake-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/molotovgit/molotovgit/output/snake.svg">
-  <img alt="snake eating my contribution graph" src="https://raw.githubusercontent.com/molotovgit/molotovgit/output/snake.svg">
-</picture>
+<img src="assets/forest-divider.svg" width="100%" alt="">
+
+## 🍃 Toolkit
+
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=python,ts,nodejs,rust,cpp,dart,flutter,powershell,docker,linux,bash,cloudflare,fastapi,react,git,githubactions&perline=8&theme=dark" alt="Python, TypeScript, Node, Rust, C++, Dart, Flutter, PowerShell, Docker, Linux, Bash, Cloudflare, FastAPI, React, Git, GitHub Actions">
+</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/Claude%20Code-agents-2d6a4f?style=flat-square&labelColor=06140d" alt="Claude Code">
+  <img src="https://img.shields.io/badge/MCP-tool%20servers-2d6a4f?style=flat-square&labelColor=06140d" alt="MCP">
+  <img src="https://img.shields.io/badge/Vulkan-DXVK-2d6a4f?style=flat-square&labelColor=06140d" alt="Vulkan and DXVK">
+  <img src="https://img.shields.io/badge/Pester-tested-2d6a4f?style=flat-square&labelColor=06140d" alt="Pester">
+</p>
+
+## 🔥 Trail log
+
+<p align="center">
+  <img src="assets/forest-stats.svg" width="100%" alt="GitHub activity and languages">
+</p>
+<p align="center">
+  <img src="https://streak-stats.demolab.com?user=molotovgit&background=06140D&border=2D6A4F&stroke=2D6A4F&ring=95D5B2&fire=FDE68A&currStreakNum=D8F3DC&sideNums=D8F3DC&currStreakLabel=95D5B2&sideLabels=95D5B2&dates=74C69D&border_radius=18" width="70%" alt="contribution streak">
+</p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/molotovgit/molotovgit/output/snake-forest.svg" width="100%" alt="a firefly snake eating the contribution graph">
+</p>
+
+<p align="center">
+  <img src="assets/forest-footer.svg" width="100%" alt="Thanks for wandering through">
+</p>
