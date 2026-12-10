@@ -1,4 +1,4 @@
-name: activity card
+name: refresh profile
 
 on:
   schedule:
@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["scripts/activity_card.py", ".github/workflows/activity.yml"]
+    paths: ["scripts/**", ".github/workflows/activity.yml"]
 
 jobs:
   render:
@@ -16,15 +16,17 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
-      - name: render activity card
+      - name: render activity card and README sections
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_USER: ${{ github.repository_owner }}
-        run: python3 scripts/activity_card.py assets
+        run: |
+          python3 scripts/activity_card.py assets
+          python3 scripts/update_readme.py README.md
       - name: commit if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/activity-*.svg
-          git diff --cached --quiet || git commit -m "Update activity card [skip ci]"
+          git add assets/activity-*.svg README.md
+          git diff --cached --quiet || git commit -m "Refresh profile data [skip ci]"
           git push

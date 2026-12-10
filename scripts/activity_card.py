@@ -59,8 +59,8 @@ lang_total = sum(share.values()) or 1
 langs = [(n, v / lang_total) for n, v in sorted(share.items(), key=lambda kv: -kv[1]) if v / lang_total >= 0.03][:5]
 
 THEMES = {
-    "light": dict(bg="#f6f8f7", border="#dde4e0", grid="#e3e9e6", text="#1f2f28", muted="#5d6f66", mark="#2f8a62", track="#e3e9e6"),
-    "dark": dict(bg="#0f1915", border="#22302a", grid="#1d2a24", text="#dbe5df", muted="#8fa198", mark="#4fa77a", track="#1d2a24"),
+    "light": dict(bg="#f6f8fa", border="#d1d9e0", grid="#d1d9e0", text="#1f2328", muted="#59636e", mark="#0969da", track="#e6eaef"),
+    "dark": dict(bg="#151b23", border="#3d444d", grid="#2a313c", text="#f0f6fc", muted="#9198a1", mark="#4493f8", track="#262c36"),
 }
 FONT = "-apple-system, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
 W, H = 1200, 290
