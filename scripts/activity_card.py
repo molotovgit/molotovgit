@@ -66,7 +66,7 @@ FONT = "-apple-system, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
 W, H = 1200, 290
 
 # chart geometry
-CX0, CX1, CY0, CY1 = 330, 800, 70, 220
+CX0, CX1, CY0, CY1 = 370, 790, 78, 220
 
 
 def render(t):
@@ -81,15 +81,15 @@ def render(t):
     s.append(f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="10" fill="{t["bg"]}" stroke="{t["border"]}"/>')
 
     # headline
-    s.append(f'<text x="40" y="118" font-size="44" font-weight="600" fill="{t["text"]}">{total:,}</text>')
-    s.append(f'<text x="40" y="146" font-size="14" fill="{t["muted"]}">contributions in the last year</text>')
-    s.append(f'<text x="40" y="196" font-size="14" fill="{t["muted"]}">busiest week</text>')
-    s.append(f'<text x="40" y="218" font-size="15" fill="{t["text"]}">{weeks[peak_i][1]:,} · week of {weeks[peak_i][0]:%b %-d}</text>')
+    s.append(f'<text x="40" y="118" font-size="56" font-weight="600" fill="{t["text"]}">{total:,}</text>')
+    s.append(f'<text x="40" y="150" font-size="18" fill="{t["muted"]}">contributions in the last year</text>')
+    s.append(f'<text x="40" y="200" font-size="18" fill="{t["muted"]}">busiest week</text>')
+    s.append(f'<text x="40" y="226" font-size="20" fill="{t["text"]}">{weeks[peak_i][1]:,} · week of {weeks[peak_i][0]:%b %-d}</text>')
 
     # area chart: one series, so no legend; recessive grid, baseline anchored
-    s.append(f'<text x="{CX0}" y="44" font-size="13" fill="{t["muted"]}">per week</text>')
+    s.append(f'<text x="{CX0}" y="44" font-size="17" fill="{t["muted"]}">per week</text>')
     s.append(f'<line x1="{CX0}" y1="{CY0}" x2="{CX1}" y2="{CY0}" stroke="{t["grid"]}" stroke-dasharray="2 4"/>')
-    s.append(f'<text x="{CX1}" y="{CY0 - 6}" text-anchor="end" font-size="11" fill="{t["muted"]}">{top:,}</text>')
+    s.append(f'<text x="{CX1}" y="{CY0 - 6}" text-anchor="end" font-size="15" fill="{t["muted"]}">{top:,}</text>')
     s.append(f'<path d="{area}" fill="{t["mark"]}" fill-opacity="0.16"/>')
     s.append(f'<path d="M{line}" fill="none" stroke="{t["mark"]}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>')
     s.append(f'<line x1="{CX0}" y1="{CY1}" x2="{CX1}" y2="{CY1}" stroke="{t["border"]}"/>')
@@ -97,21 +97,21 @@ def render(t):
     last_month = None
     for i, (d, _) in enumerate(weeks):
         if d.month != last_month and d.month % 3 == 1 and i < n - 3:
-            s.append(f'<text x="{xs[i]:.1f}" y="{CY1 + 20}" font-size="11" fill="{t["muted"]}">{d:%b}</text>')
+            s.append(f'<text x="{xs[i]:.1f}" y="{CY1 + 20}" font-size="15" fill="{t["muted"]}">{d:%b}</text>')
         last_month = d.month
     for i, (d, v) in enumerate(weeks):
         s.append(f'<rect x="{xs[i] - 4.5:.1f}" y="{CY0}" width="9" height="{CY1 - CY0}" fill="transparent"><title>week of {d:%b %-d}: {v}</title></rect>')
 
     # languages: one hue, identity carried by the text label
-    LX0, LX1 = 880, 1120
-    s.append(f'<text x="{LX0 - 30}" y="44" font-size="13" fill="{t["muted"]}">languages in public repos</text>')
+    LX0, LX1 = 900, 1110
+    s.append(f'<text x="{LX0 - 30}" y="44" font-size="17" fill="{t["muted"]}">languages in public repos</text>')
     for i, (name, pct) in enumerate(langs):
-        y = 74 + i * 32
-        w = max(4, (LX1 - LX0 - 50) * pct / langs[0][1])
-        s.append(f'<text x="{LX0 - 30}" y="{y + 11}" font-size="13" fill="{t["text"]}">{escape(name)}</text>')
-        s.append(f'<rect x="{LX0 + 50}" y="{y}" width="{LX1 - LX0 - 50}" height="12" rx="4" fill="{t["track"]}"/>')
-        s.append(f'<rect x="{LX0 + 50}" y="{y}" width="{w:.1f}" height="12" rx="4" fill="{t["mark"]}"/>')
-        s.append(f'<text x="{LX1 + 40}" y="{y + 11}" text-anchor="end" font-size="12" fill="{t["muted"]}">{pct * 100:.0f}%</text>')
+        y = 78 + i * 34
+        w = max(4, (LX1 - LX0 - 70) * pct / langs[0][1])
+        s.append(f'<text x="{LX0 - 30}" y="{y + 11}" font-size="17" fill="{t["text"]}">{escape(name)}</text>')
+        s.append(f'<rect x="{LX0 + 70}" y="{y}" width="{LX1 - LX0 - 70}" height="12" rx="4" fill="{t["track"]}"/>')
+        s.append(f'<rect x="{LX0 + 70}" y="{y}" width="{w:.1f}" height="12" rx="4" fill="{t["mark"]}"/>')
+        s.append(f'<text x="{LX1 + 52}" y="{y + 11}" text-anchor="end" font-size="16" fill="{t["muted"]}">{pct * 100:.0f}%</text>')
     s.append("</svg>")
     return "".join(s)
 
